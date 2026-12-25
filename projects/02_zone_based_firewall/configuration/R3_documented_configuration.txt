@@ -1,0 +1,30 @@
+! Documented lab configuration excerpt from Robiya's completed walkthrough.
+! This is a partial configuration, not a fresh running-config export.
+! Existing interfaces, IP addresses, routing, and credentials were supplied by the lab.
+! Router interface names and zone names must match the target lab.
+enable
+configure terminal
+zone security internal
+exit
+zone security external
+exit
+access-list 101 permit ip 192.168.3.0 0.0.0.255 any
+class-map type inspect match-all IN-NET-CLASS-MAP
+match access-group 101
+exit
+policy-map type inspect IN-2-OUT-PMAP
+class type inspect IN-NET-CLASS-MAP
+inspect
+exit
+exit
+zone-pair security IN-2-OUT-ZPAIR source internal destination external
+service-policy type inspect IN-2-OUT-PMAP
+exit
+interface gigabitEthernet0/1
+zone-member security internal
+exit
+interface serial0/0/1
+zone-member security external
+exit
+end
+show policy-map type inspect zone-pair sessions
